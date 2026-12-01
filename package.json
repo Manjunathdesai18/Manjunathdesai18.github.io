@@ -1,0 +1,23 @@
+{
+  "name": "manjunath-desai-portfolio",
+  "version": "1.0.0",
+  "description": "Extraordinary Full-Stack & Applied AI Portfolio for Manjunath Desai",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 3000",
+    "serve": "npx serve .",
+    "dev": "python -m http.server 8080"
+  },
+  "keywords": [
+    "portfolio",
+    "full-stack",
+    "applied-ai",
+    "pytorch",
+    "react",
+    "fastapi",
+    "docker",
+    "deep-learning"
+  ],
+  "author": "Manjunath Desai <manjunathdesai9900@gmail.com>",
+  "license": "MIT"
+}

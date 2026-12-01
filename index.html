@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manjunath Desai — Full-Stack &amp; Applied AI Software Engineer</title>
+  <meta name="description" content="Portfolio of Manjunath Desai — Full-Stack & Applied AI Software Engineer (MCA CGPA 8.66). Specialized in React.js, Node.js, PyTorch, FastAPI, Docker, and AWS.">
+  <meta name="theme-color" content="#09090b">
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('portfolio_theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        var a = localStorage.getItem('portfolio_accent');
+        if (a === 'emerald' || a === 'indigo' || a === 'cobalt') {
+          document.documentElement.setAttribute('data-accent', a);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div class="bg-architecture" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       HEADER / NAVIGATION
+       ======================================================================== -->
+  <header class="site-header" id="navbar">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Manjunath Desai Home">
+        <span class="brand-mark">MD</span>
+        <span class="brand-meta">
+          <span class="brand-name">Manjunath Desai</span>
+          <span class="brand-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Available · Bengaluru</span>
+          </span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#ai-lab" class="nav-link" data-section="ai-lab">AI Lab</a>
+        <a href="#architecture" class="nav-link" data-section="architecture">Architecture</a>
+        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="recruiter-mode-btn" type="button" class="btn btn-secondary btn-sm hide-sm" title="60-Second Executive Candidate Summary">
+          <span>Executive Brief</span>
+        </button>
+
+        <button id="terminal-trigger" type="button" class="btn btn-ghost btn-sm hide-sm font-mono" title="Open Interactive CLI (Shortcut: ~ or Ctrl+K)">
+          <span>CLI</span>
+          <span class="kbd-hint">~</span>
+        </button>
+
+        <button id="theme-toggle-btn" type="button" class="icon-btn" aria-label="Toggle Light/Dark Theme" title="Switch Theme (Dark / Light)">
+          <svg id="theme-icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button id="resume-trigger" type="button" class="btn btn-primary btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>Resume</span>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" class="icon-btn mobile-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div id="mobile-nav" class="mobile-drawer hidden" aria-label="Mobile Navigation">
+    <a href="#projects" class="mobile-link">Projects</a>
+    <a href="#ai-lab" class="mobile-link">Applied AI Lab</a>
+    <a href="#architecture" class="mobile-link">System Architecture</a>
+    <a href="#experience" class="mobile-link">Experience</a>
+    <a href="#skills" class="mobile-link">Technical Skills</a>
+    <a href="#education" class="mobile-link">Education</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+    <button id="mobile-recruiter-trigger" type="button">60s Executive Brief</button>
+    <button id="mobile-terminal-trigger" type="button" class="font-mono">Open CLI Terminal (~)</button>
+  </div>
+
+  <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+  <main>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="availability-pill">
+              <span class="status-dot" style="background: var(--accent);" aria-hidden="true"></span>
+              <span>Full-Stack &amp; Applied AI Software Engineer · MCA (8.66 CGPA)</span>
+            </div>
+
+            <h1 class="hero-title">
+              Engineering reliable <span class="hero-title-accent">web platforms</span> &amp; explainable AI systems.
+            </h1>
+
+            <p class="hero-subtitle">
+              I design production web applications and computer vision pipelines with clean MVC architecture and measurable reliability. Core stack spans <strong>React.js</strong>, <strong>Node.js</strong>, <strong>FastAPI</strong>, <strong>PyTorch</strong>, <strong>Docker</strong>, and <strong>AWS</strong>.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#projects" class="btn btn-primary btn-lg">
+                <span>View Flagship Projects</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+
+              <a href="#ai-lab" class="btn btn-secondary btn-lg">
+                <span>Interactive AI Lab</span>
+              </a>
+
+              <button id="hero-resume-btn" type="button" class="btn btn-ghost btn-lg">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                <span>Resume / CV</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Executive Candidate Profile Card -->
+          <aside class="profile-card" aria-label="Candidate Overview">
+            <div class="profile-card-top">
+              <div class="avatar-frame">
+                <div id="user-profile-fallback" class="avatar-monogram" aria-hidden="true">MD</div>
+                <img id="user-profile-img" src="profile.jpg" alt="Manjunath Desai" class="profile-photo-slot hidden" onload="this.classList.remove('hidden')" onerror="this.classList.add('hidden')">
+              </div>
+              <div class="profile-identity">
+                <h2>Manjunath Desai</h2>
+                <p>Full-Stack &amp; Applied AI Engineer</p>
+                <span class="profile-badge">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Open to Full-Time Roles</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="profile-specs">
+              <div class="spec-row">
+                <span class="spec-key">LOCATION</span>
+                <span class="spec-val">Bengaluru, India · <span id="clock-display" class="font-mono">--:-- IST</span></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">EDUCATION</span>
+                <span class="spec-val">MCA · RVITM (VTU) · 8.66 CGPA</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">PRIMARY FOCUS</span>
+                <span class="spec-val">Full-Stack Web &amp; Computer Vision</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">WORK MODES</span>
+                <span class="spec-val">On-site · Hybrid · Remote</span>
+              </div>
+            </div>
+
+            <div class="profile-links">
+              <div class="profile-link-group">
+                <a href="https://github.com/Manjunathdesai18" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" aria-label="GitHub Profile">
+                  <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://linkedin.com/in/manjunathdesai18" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" aria-label="LinkedIn Profile">
+                  <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm font-mono" data-copy="manjunathdesai9900@gmail.com">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <span>Copy Email</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- 4-Metric Proof Strip -->
+        <div class="kpi-strip">
+          <div class="kpi-item">
+            <div class="kpi-value">8.66</div>
+            <div class="kpi-label">MCA Cumulative CGPA</div>
+            <div class="kpi-sub">RVITM, VTU Bengaluru</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-value">18</div>
+            <div class="kpi-label">Thoracic Pathologies</div>
+            <div class="kpi-sub">TorchXRayVision ResNet-50</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-value">99.4%</div>
+            <div class="kpi-label">Face Detection Fidelity</div>
+            <div class="kpi-sub">MTCNN &amp; EfficientNet-B4</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-value">5+</div>
+            <div class="kpi-label">Production Web Apps</div>
+            <div class="kpi-sub">React, Tailwind &amp; FastAPI</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 1: FEATURED PROJECTS
+         ====================================================================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <div class="section-kicker">Selected Engineering Work</div>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-desc">
+              Production-oriented repositories spanning explainable medical imaging, computer vision security, commerce platforms, and relational SaaS tooling.
+            </p>
+          </div>
+
+          <div class="segmented-control" id="project-filters" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="seg-btn proj-filter-btn active" data-filter="all">All (4)</button>
+            <button type="button" class="seg-btn proj-filter-btn" data-filter="ai">Applied AI (2)</button>
+            <button type="button" class="seg-btn proj-filter-btn" data-filter="fullstack">Full-Stack (2)</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+
+          <!-- Project 1: Pulmonary Disease Prediction -->
+          <article class="project-card reveal" data-category="ai">
+            <div class="project-visual">
+              <div class="project-visual-meta">
+                <span class="project-category">Deep Learning Diagnostic</span>
+                <div class="project-metric-callout">
+                  <strong>18 Classes</strong>
+                  <span>ResNet-50 · Grad-CAM</span>
+                </div>
+              </div>
+              <svg class="project-diagram" viewBox="0 0 190 120" fill="none" aria-hidden="true">
+                <rect x="6" y="10" width="74" height="100" rx="8" stroke="currentColor" stroke-opacity="0.22" fill="currentColor" fill-opacity="0.04"/>
+                <ellipse cx="32" cy="58" rx="12" ry="28" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+                <ellipse cx="54" cy="58" rx="12" ry="28" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+                <circle cx="55" cy="68" r="14" fill="#3b82f6" fill-opacity="0.32"/>
+                <circle cx="55" cy="68" r="6" fill="#ef4444" fill-opacity="0.72"/>
+                <path d="M84 60h22" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <rect x="110" y="20" width="74" height="80" rx="8" stroke="currentColor" stroke-opacity="0.22" fill="currentColor" fill-opacity="0.04"/>
+                <rect x="120" y="34" width="54" height="6" rx="3" fill="#3b82f6" fill-opacity="0.75"/>
+                <rect x="120" y="48" width="42" height="6" rx="3" fill="currentColor" fill-opacity="0.28"/>
+                <rect x="120" y="62" width="26" height="6" rx="3" fill="currentColor" fill-opacity="0.2"/>
+                <rect x="120" y="76" width="16" height="6" rx="3" fill="currentColor" fill-opacity="0.14"/>
+              </svg>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title">Pulmonary Disease Prediction Using X-Ray Images</h3>
+              <p class="project-desc">
+                Automated clinical chest X-ray classification engine identifying 18 thoracic pathologies with TorchXRayVision (ResNet-50), CLAHE contrast enhancement, Grad-CAM explainability, and vector PDF diagnostic reports.
+              </p>
+              <ul class="project-bullets">
+                <li>Multi-label inference across 18 thoracic conditions including Pneumonia and Infiltration.</li>
+                <li>Grad-CAM spatial activation heatmaps highlighting localized radiological regions.</li>
+                <li>Automated vector PDF reporting pipeline with anatomical region breakdown.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-tag">Flask</span>
+                <span class="tech-tag">PyTorch</span>
+                <span class="tech-tag">TorchXRayVision</span>
+                <span class="tech-tag">OpenCV / CLAHE</span>
+                <span class="tech-tag">Grad-CAM</span>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <a href="https://github.com/Manjunathdesai18/CHEST-X-RAY" target="_blank" rel="noopener noreferrer" class="repo-link">
+                <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>Manjunathdesai18/CHEST-X-RAY</span>
+              </a>
+              <a href="#ai-lab" class="project-action-link" data-open-lab="xray">Inspect in AI Lab →</a>
+            </div>
+          </article>
+
+          <!-- Project 2: CraveBite Food Delivery -->
+          <article class="project-card reveal" data-category="fullstack">
+            <div class="project-visual">
+              <div class="project-visual-meta">
+                <span class="project-category">Full-Stack MERN</span>
+                <div class="project-metric-callout">
+                  <strong>Stripe + JWT</strong>
+                  <span>React · Node · MongoDB</span>
+                </div>
+              </div>
+              <svg class="project-diagram" viewBox="0 0 190 120" fill="none" aria-hidden="true">
+                <rect x="8" y="18" width="52" height="36" rx="7" stroke="currentColor" stroke-opacity="0.25" fill="currentColor" fill-opacity="0.05"/>
+                <rect x="16" y="28" width="28" height="5" rx="2.5" fill="#3b82f6" fill-opacity="0.7"/>
+                <rect x="16" y="38" width="36" height="4" rx="2" fill="currentColor" fill-opacity="0.22"/>
+                <path d="M62 36h20" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+                <rect x="84" y="18" width="46" height="36" rx="7" stroke="currentColor" stroke-opacity="0.25" fill="currentColor" fill-opacity="0.05"/>
+                <circle cx="107" cy="36" r="9" stroke="#10b981" stroke-width="2"/>
+                <path d="M132 36h14" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+                <rect x="148" y="18" width="34" height="36" rx="7" stroke="currentColor" stroke-opacity="0.25" fill="currentColor" fill-opacity="0.05"/>
+                <rect x="8" y="68" width="174" height="34" rx="7" stroke="currentColor" stroke-opacity="0.2" fill="currentColor" fill-opacity="0.03"/>
+                <circle cx="28" cy="85" r="5" fill="#10b981"/>
+                <line x1="36" y1="85" x2="88" y2="85" stroke="#10b981" stroke-width="2"/>
+                <circle cx="95" cy="85" r="5" fill="#3b82f6"/>
+                <line x1="103" y1="85" x2="155" y2="85" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="4 3"/>
+                <circle cx="162" cy="85" r="5" stroke="currentColor" stroke-opacity="0.35" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title">CraveBite — Smart Food Delivery Web App</h3>
+              <p class="project-desc">
+                End-to-end food ordering platform featuring menu catalog filtering, React Context cart management, Stripe Checkout payment integration, role-based JWT authentication, and an administrative dispatch dashboard.
+              </p>
+              <ul class="project-bullets">
+                <li>Real-time order lifecycle tracking from processing through delivery dispatch.</li>
+                <li>Stripe Checkout payment verification paired with stateless JWT route protection.</li>
+                <li>Role-based access controls separating customer ordering and admin menu management.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Node.js / Express</span>
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">Stripe API</span>
+                <span class="tech-tag">JWT Auth</span>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <a href="https://github.com/Manjunathdesai18/Food-Delivery-main" target="_blank" rel="noopener noreferrer" class="repo-link">
+                <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>Manjunathdesai18/Food-Delivery-main</span>
+              </a>
+              <a href="#architecture" class="project-action-link" data-open-arch="gateway">View Auth Pattern →</a>
+            </div>
+          </article>
+
+          <!-- Project 3: Deepfake Detection CNN -->
+          <article class="project-card reveal" data-category="ai">
+            <div class="project-visual">
+              <div class="project-visual-meta">
+                <span class="project-category">Computer Vision Security</span>
+                <div class="project-metric-callout">
+                  <strong>99.4% Fidelity</strong>
+                  <span>MTCNN · EfficientNet-B4</span>
+                </div>
+              </div>
+              <svg class="project-diagram" viewBox="0 0 190 120" fill="none" aria-hidden="true">
+                <rect x="20" y="14" width="72" height="92" rx="8" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="4 3"/>
+                <ellipse cx="56" cy="60" rx="22" ry="30" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+                <circle cx="47" cy="52" r="2.5" fill="#3b82f6"/>
+                <circle cx="65" cy="52" r="2.5" fill="#3b82f6"/>
+                <circle cx="56" cy="62" r="2" fill="#3b82f6"/>
+                <path d="M47 73c5 3 13 3 18 0" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M98 60h20" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+                <rect x="122" y="22" width="58" height="76" rx="8" stroke="currentColor" stroke-opacity="0.22" fill="currentColor" fill-opacity="0.04"/>
+                <path d="M132 76l10-16 10 8 16-24" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="132" y="84" width="38" height="4" rx="2" fill="currentColor" fill-opacity="0.22"/>
+              </svg>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title">Deepfake Detection Using CNN &amp; Facial Biometrics</h3>
+              <p class="project-desc">
+                Convolutional vision pipeline engineered to detect synthetic faces and manipulated media. Combines MTCNN facial landmark alignment with EfficientNet-B4 and spatial Grad-CAM overlays.
+              </p>
+              <ul class="project-bullets">
+                <li>Asynchronous FastAPI inference endpoints supporting concurrent image inspection.</li>
+                <li>Artifact and blending-boundary localization across face-swap and diffusion portraits.</li>
+                <li>Interactive Streamlit inspection dashboard for frame-by-frame forensic evaluation.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">PyTorch</span>
+                <span class="tech-tag">FastAPI</span>
+                <span class="tech-tag">Streamlit</span>
+                <span class="tech-tag">OpenCV</span>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <a href="https://github.com/Manjunathdesai18/anti" target="_blank" rel="noopener noreferrer" class="repo-link">
+                <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>Manjunathdesai18/anti</span>
+              </a>
+              <a href="#ai-lab" class="project-action-link" data-open-lab="deepfake">Inspect in AI Lab →</a>
+            </div>
+          </article>
+
+          <!-- Project 4: Billing Invoice Portal -->
+          <article class="project-card reveal" data-category="fullstack">
+            <div class="project-visual">
+              <div class="project-visual-meta">
+                <span class="project-category">Enterprise SaaS &amp; AI</span>
+                <div class="project-metric-callout">
+                  <strong>MySQL + PDFKit</strong>
+                  <span>React · Node · OpenAI</span>
+                </div>
+              </div>
+              <svg class="project-diagram" viewBox="0 0 190 120" fill="none" aria-hidden="true">
+                <rect x="14" y="14" width="68" height="92" rx="7" stroke="currentColor" stroke-opacity="0.25" fill="currentColor" fill-opacity="0.04"/>
+                <rect x="24" y="26" width="32" height="5" rx="2.5" fill="#3b82f6" fill-opacity="0.7"/>
+                <rect x="24" y="40" width="48" height="3" rx="1.5" fill="currentColor" fill-opacity="0.25"/>
+                <rect x="24" y="50" width="42" height="3" rx="1.5" fill="currentColor" fill-opacity="0.2"/>
+                <rect x="24" y="60" width="46" height="3" rx="1.5" fill="currentColor" fill-opacity="0.2"/>
+                <rect x="24" y="82" width="24" height="10" rx="3" fill="#10b981" fill-opacity="0.25" stroke="#10b981" stroke-opacity="0.6"/>
+                <path d="M86 60h18" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+                <rect x="108" y="24" width="70" height="72" rx="8" stroke="currentColor" stroke-opacity="0.22" fill="currentColor" fill-opacity="0.04"/>
+                <rect x="120" y="68" width="10" height="18" rx="2" fill="currentColor" fill-opacity="0.22"/>
+                <rect x="135" y="56" width="10" height="30" rx="2" fill="currentColor" fill-opacity="0.32"/>
+                <rect x="150" y="40" width="10" height="46" rx="2" fill="#3b82f6" fill-opacity="0.75"/>
+              </svg>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title">Billing Invoice Portal with OpenAI Financial Assist</h3>
+              <p class="project-desc">
+                Client invoicing and accounting portal backed by a relational MySQL schema, automated vector PDF generation via PDFKit, SMTP transactional delivery, and OpenAI-assisted billing intelligence.
+              </p>
+              <ul class="project-bullets">
+                <li>OpenAI GPT-4 integration for automated line-item descriptions and revenue forecasting.</li>
+                <li>Server-side vector PDF generation and direct SMTP client dispatch pipeline.</li>
+                <li>Normalized MySQL schema with parameterized queries and ACID transaction guarantees.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Node / Express</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">OpenAI API</span>
+                <span class="tech-tag">PDFKit</span>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <a href="https://github.com/Manjunathdesai18/invoice-portal" target="_blank" rel="noopener noreferrer" class="repo-link">
+                <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>Manjunathdesai18/invoice-portal</span>
+              </a>
+              <a href="#architecture" class="project-action-link" data-open-arch="database">View SQL Schema →</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: APPLIED AI DIAGNOSTICS WORKBENCH
+         ====================================================================== -->
+    <section id="ai-lab" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Interactive Explainable AI</div>
+          <h2 class="section-title">Applied AI Diagnostics Workbench</h2>
+          <p class="section-desc">
+            Explore the explainable computer vision workflows from my PyTorch projects. Inspect simulated inference outputs, anatomical Grad-CAM activation overlays, and confidence distributions.
+          </p>
+        </div>
+
+        <div class="lab-shell reveal">
+          <div class="lab-topbar">
+            <div class="segmented-control" id="ai-model-selector" role="tablist" aria-label="Select AI Model">
+              <button type="button" class="seg-btn ai-tab-btn active" data-model="xray">Pulmonary X-Ray (ResNet-50)</button>
+              <button type="button" class="seg-btn ai-tab-btn" data-model="deepfake">Deepfake CNN (EfficientNet-B4)</button>
+            </div>
+
+            <div class="lab-meta">
+              <span class="sim-badge">Interactive Simulation · PyTorch 2.x Architecture</span>
+              <span>Preprocessing: CLAHE</span>
+            </div>
+          </div>
+
+          <div class="lab-grid">
+            <!-- Left Viewport Column -->
+            <div class="lab-viewport-col">
+              <div class="sample-grid" id="sample-buttons">
+                <!-- Populated by script.js -->
+              </div>
+
+              <div class="canvas-frame">
+                <canvas id="ai-scan-canvas" width="640" height="400" aria-label="Diagnostic scan visualization"></canvas>
+                <div id="ai-scan-beam" class="scan-beam hidden" aria-hidden="true"></div>
+
+                <div class="canvas-hud">
+                  <span class="hud-pill">
+                    <span id="ai-cam-indicator" class="status-dot" style="background: #64748b;"></span>
+                    <span id="ai-cam-status">Grad-CAM: Standby</span>
+                  </span>
+                  <span class="hud-pill" id="ai-hud-spec">DICOM · CLAHE Normalized</span>
+                </div>
+              </div>
+
+              <div class="lab-controls">
+                <button id="run-inference-btn" type="button" class="btn btn-primary btn-lg">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                  <span>Run Grad-CAM Analysis</span>
+                </button>
+                <button id="toggle-heatmap-btn" type="button" class="btn btn-secondary btn-lg">
+                  <span>Toggle Heatmap Layer</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Probability & Explainability Column -->
+            <div class="lab-results-col">
+              <div>
+                <div class="results-header">
+                  <span class="results-title">Class Probability Readout</span>
+                  <span class="latency-readout" id="ai-latency-badge">Latency: -- ms</span>
+                </div>
+
+                <div class="prob-list" id="ai-prob-bars">
+                  <!-- Populated by script.js -->
+                </div>
+              </div>
+
+              <div class="explain-box">
+                <div class="explain-box-title">Grad-CAM Spatial Explainability</div>
+                <p class="explain-box-text" id="ai-diagnosis-text">
+                  Select a sample case and run Grad-CAM analysis to visualize the target feature map activations and predicted class probabilities.
+                </p>
+              </div>
+
+              <div class="lab-repo-footer">
+                <div>
+                  <div id="ai-repo-name" style="font-size: 13px; font-weight: 600;">CHEST-X-RAY</div>
+                  <div id="ai-repo-stack" style="font-size: 11.5px; color: var(--text-muted);" class="font-mono">TorchXRayVision · Flask · CLAHE</div>
+                </div>
+                <a id="ai-repo-link" href="https://github.com/Manjunathdesai18/CHEST-X-RAY" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm font-mono">
+                  <span>View Repository</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: PRODUCTION SYSTEM ARCHITECTURE
+         ====================================================================== -->
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Full-Stack &amp; Cloud Blueprint</div>
+          <h2 class="section-title">Production System Architecture</h2>
+          <p class="section-desc">
+            End-to-end engineering pattern from modular React interfaces through authenticated FastAPI and Express services to containerized PyTorch inference on AWS.
+          </p>
+        </div>
+
+        <div class="arch-pipeline reveal" id="arch-nodes" role="tablist" aria-label="System architecture layers">
+          <button type="button" class="arch-step arch-node-btn active" data-layer="frontend">
+            <div class="arch-step-num"><span>01</span><span>CLIENT</span></div>
+            <div class="arch-step-title">Frontend Layer</div>
+            <div class="arch-step-sub">React.js, Redux, Vite, Tailwind CSS</div>
+          </button>
+
+          <button type="button" class="arch-step arch-node-btn" data-layer="gateway">
+            <div class="arch-step-num"><span>02</span><span>API / AUTH</span></div>
+            <div class="arch-step-title">API &amp; Security</div>
+            <div class="arch-step-sub">FastAPI, Express, JWT, Pydantic</div>
+          </button>
+
+          <button type="button" class="arch-step arch-node-btn" data-layer="ai">
+            <div class="arch-step-num"><span>03</span><span>INFERENCE</span></div>
+            <div class="arch-step-title">AI Inference Core</div>
+            <div class="arch-step-sub">PyTorch, TorchXRayVision, Grad-CAM</div>
+          </button>
+
+          <button type="button" class="arch-step arch-node-btn" data-layer="database">
+            <div class="arch-step-num"><span>04</span><span>STORAGE</span></div>
+            <div class="arch-step-title">Data Persistence</div>
+            <div class="arch-step-sub">MySQL ACID &amp; MongoDB Schemas</div>
+          </button>
+
+          <button type="button" class="arch-step arch-node-btn" data-layer="cloud">
+            <div class="arch-step-num"><span>05</span><span>DEPLOY</span></div>
+            <div class="arch-step-title">Cloud &amp; CI/CD</div>
+            <div class="arch-step-sub">Docker, AWS EC2/S3, Actions</div>
+          </button>
+        </div>
+
+        <div id="arch-details" class="arch-inspector reveal">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: PROFESSIONAL EXPERIENCE
+         ====================================================================== -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Career Timeline</div>
+          <h2 class="section-title">Experience &amp; Training</h2>
+          <p class="section-desc">
+            Hands-on industry internships and technical training across React frontend engineering, FastAPI backend services, AWS/Docker infrastructure, and Java MVC systems.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <!-- Experience 1 -->
+          <article class="timeline-item reveal">
+            <div class="timeline-meta">
+              <div class="timeline-period">Feb 2026 – May 2026</div>
+              <h3 class="timeline-role">Web Development Intern</h3>
+              <div class="timeline-company">Edutainer Technologies</div>
+            </div>
+            <div>
+              <ul class="timeline-bullets">
+                <li>Built and shipped <strong>5+ responsive web applications</strong> using React.js, JavaScript, and Tailwind CSS, improving usability across desktop and mobile viewports.</li>
+                <li>Developed reusable UI components and integrated asynchronous RESTful APIs using Axios and JSON for reliable client-server data flow.</li>
+                <li>Contributed to Python/FastAPI backend services, implementing JWT token authentication and structured request validation schemas.</li>
+                <li>Collaborated within an Agile/SDLC workflow—resolving defects, delivering features, and managing version control with Git and GitHub.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Tailwind CSS</span>
+                <span class="tech-tag">FastAPI</span>
+                <span class="tech-tag">JWT</span>
+                <span class="tech-tag">Axios</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Experience 2 -->
+          <article class="timeline-item reveal">
+            <div class="timeline-meta">
+              <div class="timeline-period">Feb 2026 – Apr 2026</div>
+              <h3 class="timeline-role">Cloud Computing Trainee</h3>
+              <div class="timeline-company">Edufyi Tech Solutions</div>
+            </div>
+            <div>
+              <ul class="timeline-bullets">
+                <li>Configured scalable cloud compute environments using <strong>AWS EC2 instances</strong> and managed static assets through <strong>AWS S3 storage buckets</strong>.</li>
+                <li>Containerized application microservices using <strong>Docker</strong> and orchestrated multi-container local and staging stacks via <strong>Docker Compose</strong>.</li>
+                <li>Built automated CI/CD deployment workflows using <strong>GitHub Actions</strong> to streamline build verification and release pipelines.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-tag">AWS EC2</span>
+                <span class="tech-tag">AWS S3</span>
+                <span class="tech-tag">Docker</span>
+                <span class="tech-tag">Docker Compose</span>
+                <span class="tech-tag">GitHub Actions</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Experience 3 -->
+          <article class="timeline-item reveal">
+            <div class="timeline-meta">
+              <div class="timeline-period">Apr 2024 – Jun 2024</div>
+              <h3 class="timeline-role">Java Full Stack Trainee</h3>
+              <div class="timeline-company">Friends Union For Energising Lives (FUEL)</div>
+            </div>
+            <div>
+              <ul class="timeline-bullets">
+                <li>Engineered dynamic web applications implementing structured <strong>MVC architecture</strong> with Core Java, JSP, Servlets, and JDBC.</li>
+                <li>Designed and optimized relational schemas in <strong>MySQL</strong>, writing performant CRUD queries, multi-table joins, and ACID transactions.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-tag">Core Java</span>
+                <span class="tech-tag">Servlets / JSP</span>
+                <span class="tech-tag">JDBC</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">MVC Architecture</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: TECHNICAL SKILLS
+         ====================================================================== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Core Capabilities</div>
+          <h2 class="section-title">Technical Stack</h2>
+          <p class="section-desc">
+            Balanced proficiency across frontend interfaces, backend API design, applied computer vision, relational/document storage, and cloud deployment.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </div>
+              <div>
+                <h3 class="skill-card-title">Core Languages</h3>
+                <p class="skill-card-sub">Algorithmic &amp; application logic</p>
+              </div>
+            </div>
+            <div class="tag-row">
+              <span class="tech-tag">Java</span>
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">JavaScript (ES6+)</span>
+              <span class="tech-tag">SQL</span>
+              <span class="tech-tag">HTML5 / CSS3</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              </div>
+              <div>
+                <h3 class="skill-card-title">Frontend Engineering</h3>
+                <p class="skill-card-sub">Component systems &amp; state</p>
+              </div>
+            </div>
+            <div class="tag-row">
+              <span class="tech-tag">React.js</span>
+              <span class="tech-tag">Redux Toolkit</span>
+              <span class="tech-tag">Tailwind CSS</span>
+              <span class="tech-tag">Bootstrap</span>
+              <span class="tech-tag">Vite</span>
+              <span class="tech-tag">Axios</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"></rect><rect x="2" y="14" width="20" height="8" rx="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+              </div>
+              <div>
+                <h3 class="skill-card-title">Backend &amp; APIs</h3>
+                <p class="skill-card-sub">Services, auth &amp; validation</p>
+              </div>
+            </div>
+            <div class="tag-row">
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">Express.js</span>
+              <span class="tech-tag">FastAPI</span>
+              <span class="tech-tag">Spring Boot</span>
+              <span class="tech-tag">RESTful APIs</span>
+              <span class="tech-tag">JWT Security</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"></path><path d="M16 14a4 4 0 0 1 4 4v2H4v-2a4 4 0 0 1 4-4h8Z"></path></svg>
+              </div>
+              <div>
+                <h3 class="skill-card-title">Applied AI &amp; Vision</h3>
+                <p class="skill-card-sub">Models, XAI &amp; inference</p>
+              </div>
+            </div>
+            <div class="tag-row">
+              <span class="tech-tag">PyTorch</span>
+              <span class="tech-tag">TorchXRayVision</span>
+              <span class="tech-tag">OpenCV</span>
+              <span class="tech-tag">MTCNN</span>
+              <span class="tech-tag">Grad-CAM</span>
+              <span class="tech-tag">OpenAI GPT-4 API</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
+              </div>
+              <div>
+                <h3 class="skill-card-title">Cloud &amp; DevOps</h3>
+                <p class="skill-card-sub">Containers &amp; automation</p>
+              </div>
+            </div>
+            <div class="tag-row">
+              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">Docker Compose</span>
+              <span class="tech-tag">AWS EC2</span>
+              <span class="tech-tag">AWS S3</span>
+              <span class="tech-tag">GitHub Actions</span>
+              <span class="tech-tag">Netlify</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path></svg>
+              </div>
+              <div>
+                <h3 class="skill-card-title">Data &amp; Architecture</h3>
+                <p class="skill-card-sub">Schemas &amp; software patterns</p>
+              </div>
+            </div>
+            <div class="tag-row">
+              <span class="tech-tag">MySQL</span>
+              <span class="tech-tag">MongoDB / Mongoose</span>
+              <span class="tech-tag">SQLite</span>
+              <span class="tech-tag">MVC Architecture</span>
+              <span class="tech-tag">OOP &amp; Design Patterns</span>
+              <span class="tech-tag">Agile / SDLC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6: EDUCATION & CERTIFICATIONS
+         ====================================================================== -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="edu-layout">
+          <div class="reveal">
+            <div class="section-kicker">Academic Foundation</div>
+            <h2 class="section-title" style="margin-bottom: 24px;">Education</h2>
+
+            <div class="stack-list">
+              <div class="edu-card">
+                <div>
+                  <div class="edu-period">2024 – 2026</div>
+                  <h3 class="edu-degree">Master of Computer Applications (MCA)</h3>
+                  <p class="edu-school">R V Institute of Technology and Management — VTU Bengaluru</p>
+                </div>
+                <div class="edu-gpa">
+                  <div class="edu-gpa-num">8.66</div>
+                  <div class="edu-gpa-label">Cumulative CGPA</div>
+                </div>
+              </div>
+
+              <div class="edu-card">
+                <div>
+                  <div class="edu-period">2021 – 2024</div>
+                  <h3 class="edu-degree">B.Sc., Mathematics &amp; Computer Science</h3>
+                  <p class="edu-school">JSS SMIUG &amp; PG Studies — Karnataka University</p>
+                </div>
+                <div class="edu-gpa">
+                  <div class="edu-gpa-num">8.15</div>
+                  <div class="edu-gpa-label">Cumulative CGPA</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <div class="section-kicker">Verified Credentials</div>
+            <h2 class="section-title" style="margin-bottom: 24px;">Certifications</h2>
+
+            <div class="stack-list">
+              <div class="cert-card">
+                <div class="cert-badge">GL</div>
+                <div>
+                  <h3 class="cert-title">Java Full Stack Development</h3>
+                  <p class="cert-issuer">Great Learning Verified</p>
+                </div>
+              </div>
+
+              <div class="cert-card">
+                <div class="cert-badge">HR</div>
+                <div>
+                  <h3 class="cert-title">Problem Solving (Basic)</h3>
+                  <p class="cert-issuer">HackerRank Certified</p>
+                </div>
+              </div>
+
+              <div class="cert-card">
+                <div class="cert-badge">VTU</div>
+                <div>
+                  <h3 class="cert-title">Artificial Intelligence: Search Methods</h3>
+                  <p class="cert-issuer">Visvesvaraya Technological University (VTU)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 7: CONTACT
+         ====================================================================== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-info-col">
+            <div>
+              <div class="section-kicker">Get In Touch</div>
+              <h2 class="section-title">Let's build reliable software together.</h2>
+              <p class="section-desc" style="margin-bottom: 24px;">
+                Actively interviewing for <strong>Full-Stack Software Engineer</strong>, <strong>Applied AI / ML Engineer</strong>, and <strong>Backend Engineering</strong> roles. Based in Bengaluru and open to on-site, hybrid, or remote opportunities.
+              </p>
+
+              <div class="copy-list">
+                <button type="button" class="copy-pill" data-copy="manjunathdesai9900@gmail.com">
+                  <span class="copy-pill-left">
+                    <span class="copy-pill-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                    </span>
+                    <span>
+                      <span class="copy-pill-label" style="display: block;">Email Address</span>
+                      <span class="copy-pill-val">manjunathdesai9900@gmail.com</span>
+                    </span>
+                  </span>
+                  <span class="copy-badge">Copy</span>
+                </button>
+
+                <button type="button" class="copy-pill" data-copy="+91 7338087525">
+                  <span class="copy-pill-left">
+                    <span class="copy-pill-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    </span>
+                    <span>
+                      <span class="copy-pill-label" style="display: block;">Direct Phone</span>
+                      <span class="copy-pill-val">+91 7338087525</span>
+                    </span>
+                  </span>
+                  <span class="copy-badge">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-socials">
+              <a href="https://github.com/Manjunathdesai18" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub Profile</span>
+              </a>
+              <a href="https://linkedin.com/in/manjunathdesai18" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-form-box">
+            <h3>Compose Direct Inquiry</h3>
+            <p>Prepares an email draft in your default mail client and copies a backup to clipboard.</p>
+
+            <form id="contact-form" class="form-stack">
+              <div>
+                <label for="name" class="form-label">Name / Organization</label>
+                <input type="text" id="name" required placeholder="e.g. Engineering Lead, Acme Corp" class="form-input">
+              </div>
+
+              <div>
+                <label for="email" class="form-label">Your Email</label>
+                <input type="email" id="email" required placeholder="name@company.com" class="form-input">
+              </div>
+
+              <div>
+                <label for="subject" class="form-label">Role / Opportunity</label>
+                <select id="subject" class="form-input">
+                  <option value="Full-Stack Software Engineer Role">Full-Stack Software Engineer (React / Node)</option>
+                  <option value="Applied AI / ML Engineer Role">Applied AI / Deep Learning Engineer</option>
+                  <option value="Backend Engineer Role">Backend Engineer (FastAPI / Spring / Python)</option>
+                  <option value="Technical Consulting Inquiry">Project / Technical Consulting</option>
+                  <option value="General Inquiry">Other Inquiry</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="message" class="form-label">Message</label>
+                <textarea id="message" rows="4" required placeholder="Hello Manjunath, we reviewed your work and would like to connect regarding..." class="form-input"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                <span>Open Email Draft &amp; Copy</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Manjunath Desai · Crafted with semantic HTML, modular CSS &amp; vanilla JavaScript.</div>
+      <div class="footer-links">
+        <a href="#hero">Back to Top ↑</a>
+        <button id="footer-resume-btn" type="button">Resume</button>
+        <button id="footer-cli-btn" type="button">CLI (~)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODALS: 60-SECOND EXECUTIVE BRIEF
+       ======================================================================== -->
+  <div id="recruiter-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="recruiter-modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div class="modal-title" id="recruiter-modal-title">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Executive Candidate Summary · 60-Second Brief</span>
+        </div>
+        <button id="close-recruiter-btn" type="button" class="icon-btn" aria-label="Close Executive Brief">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="recruiter-hero">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <div class="avatar-frame" style="width: 56px; height: 56px; border-radius: 12px;">
+              <div class="avatar-monogram" style="font-size: 18px;" aria-hidden="true">MD</div>
+              <img src="profile.jpg" alt="Manjunath Desai" class="profile-photo-slot hidden" onload="this.classList.remove('hidden')" onerror="this.classList.add('hidden')">
+            </div>
+            <div>
+              <h3 style="font-family: var(--font-display); font-size: 18px; font-weight: 700;">Manjunath Desai</h3>
+              <p style="font-size: 13px; color: var(--accent-text);" class="font-mono">Full-Stack &amp; Applied AI Software Engineer</p>
+              <p style="font-size: 12px; color: var(--text-secondary);">Bengaluru, India · Immediate Availability · On-site / Hybrid / Remote</p>
+            </div>
+          </div>
+          <button id="recruiter-cv-btn" type="button" class="btn btn-primary btn-sm">Open Full CV / PDF</button>
+        </div>
+
+        <div class="recruiter-grid">
+          <div class="recruiter-stat">
+            <div class="recruiter-stat-kicker">01 · Academic Merit</div>
+            <div class="recruiter-stat-val">MCA: 8.66 CGPA</div>
+            <div class="recruiter-stat-sub">RVITM (VTU Bengaluru) · B.Sc. Math &amp; CS: 8.15 CGPA</div>
+          </div>
+          <div class="recruiter-stat">
+            <div class="recruiter-stat-kicker">02 · Applied Deep Learning</div>
+            <div class="recruiter-stat-val">18 Pathologies · 99.4% CNN</div>
+            <div class="recruiter-stat-sub">TorchXRayVision ResNet-50, MTCNN, EfficientNet-B4, Grad-CAM</div>
+          </div>
+          <div class="recruiter-stat">
+            <div class="recruiter-stat-kicker">03 · Production Web Delivery</div>
+            <div class="recruiter-stat-val">5+ Client Applications</div>
+            <div class="recruiter-stat-sub">React.js, Tailwind CSS, Axios, Node.js, FastAPI, Stripe, JWT</div>
+          </div>
+          <div class="recruiter-stat">
+            <div class="recruiter-stat-kicker">04 · Cloud &amp; Infrastructure</div>
+            <div class="recruiter-stat-val">AWS &amp; Docker Microservices</div>
+            <div class="recruiter-stat-sub">AWS EC2, AWS S3, Docker Compose, GitHub Actions CI/CD</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--bg-surface-2); border: 1px solid var(--border-subtle);">
+          <div style="font-size: 12.5px; color: var(--text-secondary);">
+            Direct Contact: <strong style="color: var(--text-primary);">manjunathdesai9900@gmail.com</strong> · <strong style="color: var(--text-primary);">+91 7338087525</strong>
+          </div>
+          <a href="mailto:manjunathdesai9900@gmail.com?subject=Interview%20Invitation%20-%20Manjunath%20Desai" class="btn btn-primary btn-sm">Schedule Interview</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: ATS-COMPLIANT PRINTABLE RESUME
+       ======================================================================== -->
+  <div id="resume-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div class="modal-panel modal-panel-wide">
+      <div class="modal-head">
+        <div class="modal-title" id="resume-modal-title">Curriculum Vitae — Manjunath Desai</div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <button id="print-resume-btn" type="button" class="btn btn-primary btn-sm">Print / Save PDF</button>
+          <button id="close-resume-btn" type="button" class="icon-btn" aria-label="Close Resume Modal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body" style="background: var(--bg-surface-2);">
+        <article id="resume-printable" class="resume-sheet">
+          <div class="resume-header">
+            <div>
+              <h1 class="resume-name">MANJUNATH DESAI</h1>
+              <div class="resume-role">Full-Stack &amp; Applied AI Software Engineer</div>
+              <div class="resume-contact-line">
+                <span>Bengaluru, Karnataka, India</span>
+                <span>·</span>
+                <a href="mailto:manjunathdesai9900@gmail.com">manjunathdesai9900@gmail.com</a>
+                <span>·</span>
+                <span>+91 7338087525</span>
+                <span>·</span>
+                <a href="https://linkedin.com/in/manjunathdesai18" target="_blank" rel="noopener noreferrer">linkedin.com/in/manjunathdesai18</a>
+                <span>·</span>
+                <a href="https://github.com/Manjunathdesai18" target="_blank" rel="noopener noreferrer">github.com/Manjunathdesai18</a>
+              </div>
+            </div>
+          </div>
+
+          <section class="resume-section">
+            <h4 class="resume-h4">Professional Summary</h4>
+            <p class="resume-text">
+              Full-Stack &amp; Applied AI Software Engineer (MCA, CGPA 8.66) with hands-on experience building scalable web applications, REST APIs, and explainable deep learning diagnostic pipelines. Proficient in React.js, Node.js, Express, Python, PyTorch, FastAPI, and MySQL/MongoDB, with practical experience in MVC architecture, Docker containerization, and AWS cloud deployment.
+            </p>
+          </section>
+
+          <section class="resume-section">
+            <h4 class="resume-h4">Technical Skills</h4>
+            <div class="resume-skills-grid">
+              <div><strong>Languages:</strong> Java, Python, JavaScript (ES6+), SQL, HTML5, CSS3</div>
+              <div><strong>Frontend:</strong> React.js, Redux Toolkit, Tailwind CSS, Bootstrap, Vite</div>
+              <div><strong>Backend:</strong> Node.js, Express.js, FastAPI, Spring Boot, RESTful APIs, JWT</div>
+              <div><strong>Applied AI / CV:</strong> PyTorch, TorchXRayVision, OpenCV, MTCNN, Grad-CAM, OpenAI API</div>
+              <div><strong>Databases:</strong> MySQL, MongoDB (Mongoose), SQLite, ACID Transactions</div>
+              <div><strong>Cloud &amp; DevOps:</strong> Docker, Docker Compose, AWS (EC2, S3), GitHub Actions, Git</div>
+            </div>
+          </section>
+
+          <section class="resume-section">
+            <h4 class="resume-h4">Experience</h4>
+            <div class="resume-entry">
+              <div class="resume-entry-head">
+                <span>Web Development Intern — Edutainer Technologies</span>
+                <span class="resume-entry-date">Feb 2026 – May 2026</span>
+              </div>
+              <ul class="resume-list">
+                <li>Built and shipped 5+ responsive web applications using React.js, JavaScript, and Tailwind CSS.</li>
+                <li>Developed reusable UI components and integrated asynchronous RESTful APIs using Axios and JSON.</li>
+                <li>Contributed to Python/FastAPI backend services, implementing JWT authentication and request validation schemas.</li>
+              </ul>
+            </div>
+
+            <div class="resume-entry">
+              <div class="resume-entry-head">
+                <span>Cloud Computing Trainee — Edufyi Tech Solutions</span>
+                <span class="resume-entry-date">Feb 2026 – Apr 2026</span>
+              </div>
+              <ul class="resume-list">
+                <li>Configured cloud compute environments utilizing AWS EC2 instances and managed static assets on AWS S3.</li>
+                <li>Containerized application microservices with Docker and orchestrated multi-container setups via Docker Compose.</li>
+                <li>Built automated CI/CD workflows on GitHub Actions to streamline staging and production deployments.</li>
+              </ul>
+            </div>
+
+            <div class="resume-entry">
+              <div class="resume-entry-head">
+                <span>Java Full Stack Trainee — Friends Union For Energising Lives (FUEL)</span>
+                <span class="resume-entry-date">Apr 2024 – Jun 2024</span>
+              </div>
+              <ul class="resume-list">
+                <li>Engineered dynamic web applications following MVC architecture with Core Java, JSP, Servlets, and JDBC.</li>
+                <li>Designed relational schemas in MySQL and wrote optimized CRUD queries, joins, and ACID transactions.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="resume-section">
+            <h4 class="resume-h4">Key Projects</h4>
+            <div class="resume-entry">
+              <div class="resume-entry-head">
+                <span>Pulmonary Disease Prediction Using X-Ray Images</span>
+                <span class="resume-entry-date">github.com/Manjunathdesai18/CHEST-X-RAY</span>
+              </div>
+              <p class="resume-text">Flask, PyTorch, OpenCV, CLAHE. Diagnostic web app classifying 18 pathologies via TorchXRayVision (ResNet-50) with Grad-CAM heatmaps and automated PDF reports.</p>
+            </div>
+            <div class="resume-entry">
+              <div class="resume-entry-head">
+                <span>CraveBite — Smart Food Delivery Web App</span>
+                <span class="resume-entry-date">github.com/Manjunathdesai18/Food-Delivery-main</span>
+              </div>
+              <p class="resume-text">React, Node.js, Express, MongoDB, Stripe. End-to-end ordering platform with Stripe Checkout, Context API cart state, and role-based JWT auth.</p>
+            </div>
+            <div class="resume-entry">
+              <div class="resume-entry-head">
+                <span>Deepfake Detection Using CNN &amp; Facial Biometrics</span>
+                <span class="resume-entry-date">github.com/Manjunathdesai18/anti</span>
+              </div>
+              <p class="resume-text">Python, PyTorch, FastAPI, Streamlit, OpenCV. MTCNN facial landmark alignment and EfficientNet-B4 fine-tuned for synthetic face artifact detection.</p>
+            </div>
+            <div class="resume-entry">
+              <div class="resume-entry-head">
+                <span>Billing Invoice Portal with OpenAI Financial Assist</span>
+                <span class="resume-entry-date">github.com/Manjunathdesai18/invoice-portal</span>
+              </div>
+              <p class="resume-text">React, Node.js, Express, MySQL, OpenAI API. Client billing portal featuring PDFKit invoice generation, SMTP dispatch, and AI revenue summaries.</p>
+            </div>
+          </section>
+
+          <section class="resume-section">
+            <h4 class="resume-h4">Education &amp; Certifications</h4>
+            <div class="resume-entry">
+              <div class="resume-entry-head">
+                <span>Master of Computer Applications (MCA) — RVITM, VTU Bengaluru</span>
+                <span class="resume-entry-date">CGPA: 8.66 · 2024 – 2026</span>
+              </div>
+            </div>
+            <div class="resume-entry">
+              <div class="resume-entry-head">
+                <span>B.Sc., Mathematics &amp; Computer Science — JSS SMIUG &amp; PG Studies, Karnataka University</span>
+                <span class="resume-entry-date">CGPA: 8.15 · 2021 – 2024</span>
+              </div>
+            </div>
+            <p class="resume-text" style="margin-top: 6px;">
+              <strong>Certifications:</strong> Java Full Stack Development (Great Learning) · Problem Solving Basic (HackerRank) · AI: Search Methods for Problem Solving (VTU)
+            </p>
+          </section>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: DEVELOPER CLI TERMINAL
+       ======================================================================== -->
+  <div id="terminal-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="terminal-modal-title">
+    <div class="modal-panel cli-panel">
+      <div class="cli-head">
+        <div class="cli-dots">
+          <button id="close-terminal-btn" type="button" class="cli-dot" style="background: #ef4444;" aria-label="Close Terminal"></button>
+          <span class="cli-dot" style="background: #f59e0b;"></span>
+          <span class="cli-dot" style="background: #10b981;"></span>
+          <span id="terminal-modal-title" style="margin-left: 8px; color: #a1a1aa;">manjunath@portfolio: ~</span>
+        </div>
+        <span style="color: #71717a; font-size: 11px;">Esc to close · help for commands</span>
+      </div>
+
+      <div id="terminal-output" class="cli-output">
+        <div style="color: #60a5fa; font-weight: 600;">MANJUNATH DESAI — ENGINEERING CLI</div>
+        <div style="color: #a1a1aa;">Type <span style="color: #f4f4f5; font-weight: 600;">help</span> to inspect available commands, switch themes (<span style="color: #f4f4f5;">theme light</span> / <span style="color: #f4f4f5;">theme dark</span>), or run diagnostics.</div>
+      </div>
+
+      <div class="cli-input-bar">
+        <span style="color: #10b981; font-weight: 600;">$</span>
+        <input type="text" id="terminal-input" class="cli-input" placeholder="help, projects, skills, theme light, resume..." autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING PORTFOLIO AI ASSISTANT
+       ======================================================================== -->
+  <div id="ai-copilot-container" class="assistant-root">
+    <button id="ai-copilot-btn" type="button" class="assistant-trigger" aria-expanded="false" aria-controls="ai-copilot-panel">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>Ask AI Assistant</span>
+    </button>
+
+    <div id="ai-copilot-panel" class="assistant-panel is-closed" role="dialog" aria-label="Portfolio AI Assistant">
+      <div class="assistant-head">
+        <div>
+          <div style="font-size: 13px; font-weight: 700; color: var(--text-primary);">Portfolio Assistant</div>
+          <div style="font-size: 11px; color: var(--text-muted);" class="font-mono">Resume &amp; Project Q&amp;A</div>
+        </div>
+        <button id="close-copilot-btn" type="button" class="icon-btn" style="width: 30px; height: 30px;" aria-label="Close Assistant">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div id="copilot-messages" class="assistant-messages">
+        <div class="chat-msg chat-msg-bot">
+          Hi! Ask me about Manjunath's engineering stack, Chest X-Ray ResNet-50 architecture, full-stack experience, or availability.
+        </div>
+      </div>
+
+      <div class="assistant-chips">
+        <button type="button" class="chat-chip copilot-quick-pill" data-question="What are your core strengths?">Core Stack</button>
+        <button type="button" class="chat-chip copilot-quick-pill" data-question="Tell me about the Chest X-Ray AI project">Chest X-Ray AI</button>
+        <button type="button" class="chat-chip copilot-quick-pill" data-question="What roles are you open to?">Availability</button>
+      </div>
+
+      <form id="copilot-form" class="assistant-form">
+        <input type="text" id="copilot-input" class="form-input" style="padding: 8px 11px; font-size: 13px;" placeholder="Ask a question...">
+        <button type="submit" class="btn btn-primary btn-sm">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION
+       ======================================================================== -->
+  <div id="toast" class="toast-container" role="status" aria-live="polite">
+    <div class="toast-pill">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
